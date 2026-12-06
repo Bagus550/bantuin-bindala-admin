@@ -18,9 +18,6 @@ export function renderAdminNavbar(container, { onLogout }) {
         </div>
 
         <div class="flex items-center gap-3">
-          <span class="hidden md:inline-block font-mono text-[11px] text-neutral-600 bg-cream nb-border px-2.5 py-1">
-            API: ${getApiBaseUrl()}
-          </span>
           <span class="hidden sm:inline-block font-mono text-xs font-bold">
             ${admin?.username || "Admin"}
           </span>

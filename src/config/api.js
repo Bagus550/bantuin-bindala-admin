@@ -1,6 +1,6 @@
 const STORAGE_API_KEY = "bantuin_admin_api_url";
 const DEFAULT_API_BASE_URL =
-  window.BANTUIN_ADMIN_API_BASE || "http://localhost:4000/api";
+  window.BANTUIN_ADMIN_API_BASE || "https://api.bindala.my.id/api";
 
 export function getApiBaseUrl() {
   const saved = localStorage.getItem(STORAGE_API_KEY);
