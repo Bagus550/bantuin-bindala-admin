@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #FFFDF5;
+  --color-paper: #FEF9E7;
+  --color-ink: #121212;
+  --color-sun: #FFE14D;
+  --color-mint: #5CE1B8;
+  --color-pink: #FF7EB6;
+  --color-sky: #5AC8FA;
+  --color-tangerine: #FF9F43;
+  --color-lavender: #C490FF;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.nb-border {
+  border: 3px solid #121212;
+}
+
+.nb-border-thick {
+  border: 4px solid #121212;
+}
+
+.nb-shadow {
+  box-shadow: 5px 5px 0px #121212;
+}
+
+.nb-shadow-lg {
+  box-shadow: 8px 8px 0px #121212;
+}
+
+.nb-btn {
+  border: 3px solid #121212;
+  box-shadow: 4px 4px 0px #121212;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+
+.nb-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #121212;
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #121212;
+}
+
+.nb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nb-card {
+  border: 3px solid #121212;
+  box-shadow: 5px 5px 0px #121212;
+}
+
+.nb-input {
+  border: 3px solid #121212;
+  background-color: #FFFFFF;
+  box-shadow: 3px 3px 0px #121212;
+}
+
+.nb-input:focus {
+  outline: none;
+  background-color: #FFFDF5;
+  box-shadow: 5px 5px 0px #121212;
+}
+
+.nb-grid-bg {
+  background-color: #FFFDF5;
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 18, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes nb-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.nb-pop-in {
+  animation: nb-pop-in 180ms ease-out forwards;
+}

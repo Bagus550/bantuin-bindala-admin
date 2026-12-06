@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel QRIS — BantuIn. (Bindala Tech)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/output.css" />
+</head>
+<body class="nb-grid-bg min-h-screen text-ink antialiased">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- VIEW 1: LOGIN ADMIN -->
+  <main id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white nb-card p-6 sm:p-8 nb-pop-in">
+      <div class="inline-flex items-center gap-2 bg-sun nb-border px-3 py-1 text-xs font-mono font-bold uppercase mb-4">
+        <span>QRIS Verification Console</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-1">Admin BantuIn.</h1>
+      <p class="text-sm text-neutral-600 mb-6">
+        Masuk untuk mengecek mutasi QRIS dan mengonfirmasi pembayaran pesanan klien.
+      </p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-username" class="block text-xs font-mono font-bold uppercase mb-1.5">
+            Username / Email Admin
+          </label>
+          <input
+            id="admin-username"
+            name="username"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="admin@bindala.tech"
+            class="w-full px-3.5 py-2.5 text-sm font-medium nb-input"
+          />
+        </div>
+
+        <div>
+          <label for="admin-password" class="block text-xs font-mono font-bold uppercase mb-1.5">
+            Password Admin
+          </label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+            class="w-full px-3.5 py-2.5 text-sm font-medium nb-input"
+          />
+        </div>
+
+        <div class="pt-1">
+          <label for="api-base-url-input" class="block text-[11px] font-mono font-bold uppercase text-neutral-500 mb-1">
+            Backend API URL
+          </label>
+          <input
+            id="api-base-url-input"
+            name="apiBaseUrl"
+            type="url"
+            value="http://localhost:4000/api"
+            class="w-full px-3 py-2 text-xs font-mono nb-input bg-cream"
+          />
+        </div>
+
+        <button
+          id="login-submit-btn"
+          type="submit"
+          class="w-full bg-mint hover:bg-sun text-ink font-display font-bold py-3 px-4 nb-btn text-sm sm:text-base mt-2"
+        >
+          Masuk ke Panel QRIS →
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- VIEW 2: DASHBOARD ADMIN -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col">
+    <header id="admin-navbar"></header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <!-- Banner Info Alur QRIS -->
+      <section class="bg-paper nb-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-sky nb-border px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase mb-1.5">
+            Mode Pembayaran: QRIS Statis
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold">Antrean Konfirmasi Pembayaran QRIS</h2>
+          <p class="text-xs sm:text-sm text-neutral-700 mt-0.5">
+            Cocokkan <strong>Nominal</strong> dan <strong>Waktu Konfirmasi</strong> pada mutasi QRIS sebelum menyetujui order.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="refresh-payments-btn"
+            type="button"
+            class="bg-sun hover:bg-mint text-ink font-mono text-xs font-bold px-4 py-2.5 nb-btn"
+          >
+            ↻ Refresh Data
+          </button>
+        </div>
+      </section>
+
+      <!-- Summary Cards -->
+      <section id="qris-summary-cards"></section>
+
+      <!-- Filter & Search Bar -->
+      <section class="bg-white nb-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Filter Tabs -->
+          <div id="status-filter-tabs" class="flex flex-wrap gap-2">
+            <button data-status="WAITING_VERIFICATION" class="filter-tab nb-btn px-3 py-1.5 text-xs font-mono font-bold bg-sun">
+              Perlu Verifikasi
+            </button>
+            <button data-status="ALL" class="filter-tab nb-btn px-3 py-1.5 text-xs font-mono font-bold bg-white">
+              Semua Order
+            </button>
+            <button data-status="PENDING_PAYMENT" class="filter-tab nb-btn px-3 py-1.5 text-xs font-mono font-bold bg-white">
+              Menunggu Bayar
+            </button>
+            <button data-status="IN_PROGRESS" class="filter-tab nb-btn px-3 py-1.5 text-xs font-mono font-bold bg-white">
+              Terkonfirmasi
+            </button>
+            <button data-status="COMPLETED" class="filter-tab nb-btn px-3 py-1.5 text-xs font-mono font-bold bg-white">
+              Selesai
+            </button>
+            <button data-status="CANCELLED" class="filter-tab nb-btn px-3 py-1.5 text-xs font-mono font-bold bg-white">
+              Ditolak / Batal
+            </button>
+          </div>
+
+          <!-- Search Input -->
+          <div class="w-full lg:w-80">
+            <input
+              id="search-order-input"
+              type="search"
+              placeholder="Cari kode BND-..., nama, email, layanan..."
+              class="w-full px-3.5 py-2 text-xs sm:text-sm nb-input"
+            />
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div id="qris-payments-table"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Verifikasi Detail QRIS -->
+  <div id="qris-verify-modal-root"></div>
+
+  <script src="./src/bundle.js"></script>
+</body>
+</html>
