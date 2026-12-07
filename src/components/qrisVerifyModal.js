@@ -82,6 +82,34 @@ export function openQrisVerifyModal(
             <p class="font-mono text-[11px] uppercase text-neutral-500 font-bold">Catatan Order / Brief</p>
             <p class="text-xs sm:text-sm text-neutral-800 mt-1 whitespace-pre-line">${escapeHtml(order.notes || "Tidak ada catatan tambahan.")}</p>
           </div>
+
+          <div class="bg-cream nb-border p-3 sm:col-span-2">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <p class="font-mono text-[11px] uppercase text-neutral-500 font-bold">Bukti Pembayaran User</p>
+              ${
+                order.payment_proof_data
+                  ? `<button id="open-proof-full-btn" type="button" class="nb-btn bg-white px-2.5 py-1 font-mono text-[11px] font-bold">Buka Penuh ↗</button>`
+                  : ""
+              }
+            </div>
+            ${
+              order.payment_proof_data
+                ? `<div class="bg-white nb-border p-2">
+                     <img src="${order.payment_proof_data}" alt="Bukti bayar ${escapeHtml(order.order_code)}" class="max-h-64 w-full object-contain mx-auto" />
+                   </div>
+                   <p class="text-[11px] font-mono text-neutral-600 mt-1.5">Diunggah: ${formatDateTime(order.payment_proof_uploaded_at)}</p>`
+                : `<p class="text-xs font-semibold text-neutral-600">User belum mengunggah gambar bukti pembayaran.</p>`
+            }
+          </div>
+
+          ${
+            order.rejection_reason
+              ? `<div class="bg-pink/40 nb-border p-3 sm:col-span-2">
+                   <p class="font-mono text-[11px] uppercase text-ink font-bold">Alasan Penolakan Terakhir</p>
+                   <p class="text-xs sm:text-sm font-semibold text-ink mt-1">${escapeHtml(order.rejection_reason)}</p>
+                 </div>`
+              : ""
+          }
         </div>
 
         ${
@@ -143,6 +171,16 @@ export function openQrisVerifyModal(
   root
     .querySelector("#close-verify-modal-btn")
     ?.addEventListener("click", close);
+  root.querySelector("#open-proof-full-btn")?.addEventListener("click", () => {
+    if (!order.payment_proof_data) return;
+    const win = window.open("", "_blank", "noopener,noreferrer");
+    if (win) {
+      win.document.write(
+        `<title>Bukti Bayar ${escapeHtml(order.order_code)}</title><body style="margin:0;background:#121212;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${order.payment_proof_data}" style="max-width:100%;max-height:100vh;object-fit:contain;" /></body>`,
+      );
+      win.document.close();
+    }
+  });
   root.querySelector("#qris-modal-backdrop")?.addEventListener("click", (e) => {
     if (e.target.id === "qris-modal-backdrop") close();
   });

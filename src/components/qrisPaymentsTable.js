@@ -2,9 +2,10 @@ const STATUS_META = {
   WAITING_VERIFICATION: { label: "Perlu Verifikasi", bg: "bg-sun" },
   PENDING_PAYMENT: { label: "Menunggu Bayar", bg: "bg-paper" },
   QRIS_EXPIRED: { label: "QRIS Overtime", bg: "bg-tangerine" },
+  REJECTED: { label: "Ditolak", bg: "bg-pink" },
   IN_PROGRESS: { label: "Terkonfirmasi", bg: "bg-mint" },
   COMPLETED: { label: "Selesai", bg: "bg-sky" },
-  CANCELLED: { label: "Ditolak / Batal", bg: "bg-pink" },
+  CANCELLED: { label: "Dibatalkan", bg: "bg-paper" },
 };
 
 function formatRupiah(value) {
@@ -108,7 +109,12 @@ export function renderQrisPaymentsTable(
                     </span>
                   </td>
                   <td class="py-3 px-3.5 text-xs text-neutral-700 whitespace-nowrap">
-                    ${formatDateTime(order.payment_confirmed_at)}
+                    <div>${formatDateTime(order.payment_confirmed_at)}</div>
+                    ${
+                      order.payment_proof_data
+                        ? `<span class="mt-1 inline-block bg-mint nb-border px-1.5 py-0.5 font-mono text-[10px] font-bold">✓ Ada Bukti Bayar</span>`
+                        : `<span class="mt-1 inline-block bg-paper nb-border px-1.5 py-0.5 font-mono text-[10px] text-neutral-600">Belum Upload</span>`
+                    }
                   </td>
                   <td class="py-3 px-3.5 text-right whitespace-nowrap">
                     <button
