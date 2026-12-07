@@ -1,3 +1,5 @@
+import { getPaymentProof } from "../utils/paymentProof.js";
+
 function formatRupiah(value) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -34,6 +36,7 @@ export function openQrisVerifyModal(
     "QRIS_EXPIRED",
   ].includes(order.status);
   const canComplete = order.status === "IN_PROGRESS";
+  const paymentProof = getPaymentProof(order);
 
   root.innerHTML = `
     <div id="qris-modal-backdrop" class="fixed inset-0 z-40 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
@@ -87,15 +90,15 @@ export function openQrisVerifyModal(
             <div class="flex items-center justify-between gap-2 mb-2">
               <p class="font-mono text-[11px] uppercase text-neutral-500 font-bold">Bukti Pembayaran User</p>
               ${
-                order.payment_proof_data
+                paymentProof
                   ? `<button id="open-proof-full-btn" type="button" class="nb-btn bg-white px-2.5 py-1 font-mono text-[11px] font-bold">Buka Penuh ↗</button>`
                   : ""
               }
             </div>
             ${
-              order.payment_proof_data
+              paymentProof
                 ? `<div class="bg-white nb-border p-2">
-                     <img src="${order.payment_proof_data}" alt="Bukti bayar ${escapeHtml(order.order_code)}" class="max-h-64 w-full object-contain mx-auto" />
+                     <img src="${escapeHtml(paymentProof)}" alt="Bukti bayar ${escapeHtml(order.order_code)}" class="max-h-64 w-full object-contain mx-auto" />
                    </div>
                    <p class="text-[11px] font-mono text-neutral-600 mt-1.5">Diunggah: ${formatDateTime(order.payment_proof_uploaded_at)}</p>`
                 : `<p class="text-xs font-semibold text-neutral-600">User belum mengunggah gambar bukti pembayaran.</p>`
@@ -172,11 +175,11 @@ export function openQrisVerifyModal(
     .querySelector("#close-verify-modal-btn")
     ?.addEventListener("click", close);
   root.querySelector("#open-proof-full-btn")?.addEventListener("click", () => {
-    if (!order.payment_proof_data) return;
+    if (!paymentProof) return;
     const win = window.open("", "_blank", "noopener,noreferrer");
     if (win) {
       win.document.write(
-        `<title>Bukti Bayar ${escapeHtml(order.order_code)}</title><body style="margin:0;background:#121212;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${order.payment_proof_data}" style="max-width:100%;max-height:100vh;object-fit:contain;" /></body>`,
+        `<title>Bukti Bayar ${escapeHtml(order.order_code)}</title><body style="margin:0;background:#121212;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${escapeHtml(paymentProof)}" style="max-width:100%;max-height:100vh;object-fit:contain;" /></body>`,
       );
       win.document.close();
     }

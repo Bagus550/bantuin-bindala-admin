@@ -1,3 +1,5 @@
+import { getPaymentProof } from "../utils/paymentProof.js";
+
 const STATUS_META = {
   WAITING_VERIFICATION: { label: "Perlu Verifikasi", bg: "bg-sun" },
   PENDING_PAYMENT: { label: "Menunggu Bayar", bg: "bg-paper" },
@@ -111,7 +113,7 @@ export function renderQrisPaymentsTable(
                   <td class="py-3 px-3.5 text-xs text-neutral-700 whitespace-nowrap">
                     <div>${formatDateTime(order.payment_confirmed_at)}</div>
                     ${
-                      order.payment_proof_data
+                      getPaymentProof(order)
                         ? `<span class="mt-1 inline-block bg-mint nb-border px-1.5 py-0.5 font-mono text-[10px] font-bold">✓ Ada Bukti Bayar</span>`
                         : `<span class="mt-1 inline-block bg-paper nb-border px-1.5 py-0.5 font-mono text-[10px] text-neutral-600">Belum Upload</span>`
                     }
