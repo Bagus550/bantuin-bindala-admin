@@ -69,6 +69,7 @@ export function renderQrisPaymentsTable(
             <th class="py-3 px-3.5">Layanan / Paket</th>
             <th class="py-3 px-3.5">Nominal QRIS</th>
             <th class="py-3 px-3.5">Status</th>
+            <th class="py-3 px-3.5">Alasan Pembatalan</th>
             <th class="py-3 px-3.5">Konfirmasi User</th>
             <th class="py-3 px-3.5 text-right">Aksi</th>
           </tr>
@@ -109,6 +110,13 @@ export function renderQrisPaymentsTable(
                     <span class="${meta.bg} nb-border px-2.5 py-1 text-[11px] font-mono font-bold inline-block">
                       ${meta.label}
                     </span>
+                  </td>
+                  <td class="py-3 px-3.5 text-xs text-neutral-700">
+                    ${
+                      order.status === "CANCELLED"
+                        ? `<span class="block max-w-xs whitespace-normal break-words">${escapeHtml(order.cancellation_reason || "Alasan tidak tersedia.")}</span>`
+                        : "-"
+                    }
                   </td>
                   <td class="py-3 px-3.5 text-xs text-neutral-700 whitespace-nowrap">
                     <div>${formatDateTime(order.payment_confirmed_at)}</div>

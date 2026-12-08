@@ -114,10 +114,10 @@ export function openQrisVerifyModal(
               : ""
           }
           ${
-            order.cancellation_reason
+            order.cancellation_reason || order.status === "CANCELLED"
               ? `<div class="bg-paper nb-border p-3 sm:col-span-2">
                    <p class="font-mono text-[11px] uppercase text-ink font-bold">Alasan Pembatalan User</p>
-                   <p class="text-xs sm:text-sm font-semibold text-ink mt-1">${escapeHtml(order.cancellation_reason)}</p>
+                   <p class="text-xs sm:text-sm font-semibold text-ink mt-1">${escapeHtml(order.cancellation_reason || "Alasan tidak tersedia.")}</p>
                    ${
                      order.cancelled_at
                        ? `<p class="text-[11px] font-mono text-neutral-600 mt-1">Dibatalkan: ${formatDateTime(order.cancelled_at)}</p>`
