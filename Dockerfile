@@ -1,7 +1,8 @@
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+ENV npm_config_loglevel=warn
+RUN for i in 1 2 3; do npm ci && break || sleep 2; done
 COPY . .
 RUN npm run build
 RUN ls -la src/styles/output.css src/bundle.js
